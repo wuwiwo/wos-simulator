@@ -1,1 +1,92 @@
-const _0x2e4818=_0x2d0d;function _0x2d0d(_0x43cd22,_0x47df83){const _0x363ee1=_0x363e();return _0x2d0d=function(_0x2d0da4,_0x30ae05){_0x2d0da4=_0x2d0da4-0x1a5;let _0x232d98=_0x363ee1[_0x2d0da4];return _0x232d98;},_0x2d0d(_0x43cd22,_0x47df83);}function _0x363e(){const _0x3f7104=['4lpjNru','618190dIDEhR','assets/data/','[data-i18n]','.json','addEventListener','96KAjMhF','getItem','textContent','3417270ttXFfh','4943862LoPhnD','getAttribute','getElementById','forEach','function','change','3730284anQOCI','597618qgyeVV','language','28422wyiXYP','json','target','1940912dUajVk','9EYizDN','value','setItem','onLanguageChange','querySelectorAll','lang-selector','error'];_0x363e=function(){return _0x3f7104;};return _0x363e();}(function(_0x20e153,_0x5c6189){const _0x2d3da1=_0x2d0d,_0x206168=_0x20e153();while(!![]){try{const _0x23a637=parseInt(_0x2d3da1(0x1af))/0x1+-parseInt(_0x2d3da1(0x1c2))/0x2*(parseInt(_0x2d3da1(0x1b1))/0x3)+-parseInt(_0x2d3da1(0x1bc))/0x4*(-parseInt(_0x2d3da1(0x1a7))/0x5)+parseInt(_0x2d3da1(0x1ae))/0x6+-parseInt(_0x2d3da1(0x1a8))/0x7+-parseInt(_0x2d3da1(0x1b4))/0x8+-parseInt(_0x2d3da1(0x1b5))/0x9*(-parseInt(_0x2d3da1(0x1bd))/0xa);if(_0x23a637===_0x5c6189)break;else _0x206168['push'](_0x206168['shift']());}catch(_0x4fd7f5){_0x206168['push'](_0x206168['shift']());}}}(_0x363e,0x88f4d),document[_0x2e4818(0x1c1)]('DOMContentLoaded',()=>{const _0x1114c4=_0x2e4818,_0xb7fe8e=document[_0x1114c4(0x1aa)](_0x1114c4(0x1ba));if(!_0xb7fe8e)return;const _0x39ad81=async _0x5a104e=>{const _0x4e15b1=_0x1114c4;try{const _0x30f1f3=await fetch(_0x4e15b1(0x1be)+_0x5a104e+_0x4e15b1(0x1c0));if(!_0x30f1f3['ok'])throw new Error('Could\x20not\x20load\x20translation\x20file\x20for:\x20'+_0x5a104e);const _0x2ef592=await _0x30f1f3[_0x4e15b1(0x1b2)]();window['translations']=_0x2ef592,document[_0x4e15b1(0x1b9)](_0x4e15b1(0x1bf))[_0x4e15b1(0x1ab)](_0x207dd6=>{const _0x59c899=_0x4e15b1,_0x2256d7=_0x207dd6[_0x59c899(0x1a9)]('data-i18n');_0x2ef592[_0x2256d7]&&(_0x207dd6[_0x59c899(0x1a6)]=_0x2ef592[_0x2256d7]);}),typeof window['onLanguageChange']===_0x4e15b1(0x1ac)&&window[_0x4e15b1(0x1b8)]();}catch(_0x3fae09){console[_0x4e15b1(0x1bb)]('Failed\x20to\x20load\x20or\x20apply\x20translations:',_0x3fae09);}},_0x3d1935=_0x1275d3=>{const _0x4874d6=_0x1114c4;localStorage[_0x4874d6(0x1b7)](_0x4874d6(0x1b0),_0x1275d3),_0xb7fe8e[_0x4874d6(0x1b6)]=_0x1275d3,_0x39ad81(_0x1275d3);};_0xb7fe8e['addEventListener'](_0x1114c4(0x1ad),_0x2ba080=>{const _0x398b18=_0x1114c4;_0x3d1935(_0x2ba080[_0x398b18(0x1b3)]['value']);});const _0x456e96=localStorage[_0x1114c4(0x1a5)](_0x1114c4(0x1b0))||'en';_0x3d1935(_0x456e96);}));
+/**
+ * ====================================
+ * i18n.js - 反混淆与注释版
+ * ====================================
+ * 功能: 网站国际化和语言切换器
+ */
+
+// 等待整个 HTML 文档加载完成后执行
+document.addEventListener('DOMContentLoaded', () => {
+
+    // 1. 获取语言选择器元素 (通常是一个 <select> 下拉菜单)
+    const langSelector = document.getElementById('lang-selector');
+
+    // 如果页面上没有这个元素，则脚本不执行任何操作
+    if (!langSelector) {
+        return;
+    }
+
+    /**
+     * 异步加载并应用翻译文件
+     * @param {string} langCode - 语言代码 (例如 'en', 'es', 'zh')
+     */
+    const loadAndApplyTranslations = async (langCode) => {
+        try {
+            // 2. 根据语言代码构建 JSON 文件的路径并使用 fetch API 获取文件
+            const response = await fetch(`assets/data/${langCode}.json`);
+            
+            // 如果文件加载失败 (例如 404 Not Found)，则抛出错误
+            if (!response.ok) {
+                throw new Error(`Could not load translation file for: ${langCode}`);
+            }
+
+            // 将获取到的文件响应体解析为 JSON 对象
+            const translations = await response.json();
+
+            // 3. 将翻译内容存储在全局的 window.translations 对象上
+            // 这样做可以让网站的其他脚本 (如 gears.js, charms.js) 也能访问到这些翻译文本
+            window.translations = translations;
+
+            // 4. 查找所有带有 [data-i18n] 自定义属性的 HTML 元素
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                // 获取 data-i18n 属性的值，这个值就是翻译文件中的键 (key)
+                const key = element.getAttribute('data-i18n');
+                
+                // 如果在翻译文件中找到了对应的键，则更新该元素的文本内容
+                if (translations[key]) {
+                    element.textContent = translations[key];
+                }
+            });
+            
+            // 5. 调用全局回调函数（如果存在）
+            // 这是一个非常关键的步骤，用于通知其他复杂模块（如模拟器）语言已更改，
+            // 以便它们可以执行自己内部的UI文本更新。
+            if (typeof window.onLanguageChange === 'function') {
+                window.onLanguageChange();
+            }
+
+        } catch (error) {
+            console.error('Failed to load or apply translations:', error);
+        }
+    };
+
+    /**
+     * 设置并激活指定的语言
+     * @param {string} langCode - 要设置的语言代码
+     */
+    const setLanguage = (langCode) => {
+        // 6. 将用户选择的语言保存到浏览器的 localStorage 中，以便下次访问时“记住”用户的选择
+        localStorage.setItem('language', langCode);
+        
+        // 更新下拉菜单自身的显示值，使其与当前激活的语言保持同步
+        langSelector.value = langCode;
+        
+        // 调用核心函数来加载并应用新的语言文件
+        loadAndApplyTranslations(langCode);
+    };
+
+    // 7. 为语言选择器的 'change' 事件添加监听器
+    // 当用户在下拉菜单中选择一个新语言时，此事件会触发
+    langSelector.addEventListener('change', (event) => {
+        const newLang = event.target.value;
+        setLanguage(newLang);
+    });
+
+    // 8. 初始化流程
+    // 在页面首次加载时，确定要使用的语言：
+    // 首先尝试从 localStorage 获取之前保存的语言，如果不存在，则默认使用 'en' (英语)
+    const initialLanguage = localStorage.getItem('language') || 'en';
+    
+    // 使用获取到的初始语言来设置整个页面
+    setLanguage(initialLanguage);
+});

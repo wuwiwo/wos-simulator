@@ -1,1 +1,66 @@
-const _0x132646=_0x128a;(function(_0x58742b,_0x562cfd){const _0x2f704b=_0x128a,_0x46b44c=_0x58742b();while(!![]){try{const _0x4b530d=-parseInt(_0x2f704b(0xbb))/0x1*(-parseInt(_0x2f704b(0xc1))/0x2)+-parseInt(_0x2f704b(0xaa))/0x3*(parseInt(_0x2f704b(0xc7))/0x4)+parseInt(_0x2f704b(0xae))/0x5+parseInt(_0x2f704b(0xb8))/0x6*(-parseInt(_0x2f704b(0xc3))/0x7)+-parseInt(_0x2f704b(0xb9))/0x8+-parseInt(_0x2f704b(0xbc))/0x9*(parseInt(_0x2f704b(0xc5))/0xa)+-parseInt(_0x2f704b(0xbf))/0xb*(-parseInt(_0x2f704b(0xbd))/0xc);if(_0x4b530d===_0x562cfd)break;else _0x46b44c['push'](_0x46b44c['shift']());}catch(_0x2ef057){_0x46b44c['push'](_0x46b44c['shift']());}}}(_0x13e6,0xcdf67),document[_0x132646(0xb4)](_0x132646(0xad),()=>{const _0x545ea1=_0x132646,_0x51b825=document[_0x545ea1(0xbe)](_0x545ea1(0xb7)),_0x20971d=document[_0x545ea1(0xbe)](_0x545ea1(0xb6)),_0x18d36a=document[_0x545ea1(0xbe)](_0x545ea1(0xa8));_0x51b825&&_0x18d36a&&_0x20971d&&_0x51b825[_0x545ea1(0xb4)](_0x545ea1(0xaf),()=>{const _0x436b67=_0x545ea1,_0x3d24f2=_0x18d36a[_0x436b67(0xc4)];navigator['clipboard']['writeText'](_0x3d24f2)[_0x436b67(0xa9)](()=>{const _0x329adf=_0x436b67,_0x40fe1f=window[_0x329adf(0xc0)]?.[_0x329adf(0xb0)]||_0x329adf(0xb5);_0x20971d[_0x329adf(0xc4)]=_0x40fe1f,_0x20971d[_0x329adf(0xc2)][_0x329adf(0xb2)]('visible'),setTimeout(()=>{const _0x1bfa6f=_0x329adf;_0x20971d[_0x1bfa6f(0xc2)]['remove']('visible');},0x7d0);})[_0x436b67(0xc6)](_0x3e9e41=>{const _0x4160fc=_0x436b67;console['error'](_0x4160fc(0xab),_0x3e9e41);const _0x3227d8=window[_0x4160fc(0xc0)]?.[_0x4160fc(0xb3)]||_0x4160fc(0xba);_0x20971d[_0x4160fc(0xc4)]=_0x3227d8,_0x20971d[_0x4160fc(0xc2)]['add'](_0x4160fc(0xac)),setTimeout(()=>{const _0x44d733=_0x4160fc;_0x20971d['classList'][_0x44d733(0xb1)](_0x44d733(0xac));},0x7d0);});});}));function _0x128a(_0x578671,_0x5d53c9){const _0x13e63f=_0x13e6();return _0x128a=function(_0x128a95,_0xeac9ad){_0x128a95=_0x128a95-0xa8;let _0x567514=_0x13e63f[_0x128a95];return _0x567514;},_0x128a(_0x578671,_0x5d53c9);}function _0x13e6(){const _0x32525a=['Failed!','11377glNTwf','206127kUvDXq','24XYQMgi','getElementById','6414386CxjkfM','translations','252GJitDu','classList','4519116CpBFXY','textContent','630Vshjsz','catch','178252LVNcaA','username-text','then','21SxukQv','Gagal\x20menyalin\x20username:\x20','visible','DOMContentLoaded','7750550dqOhFR','click','popup_copied','remove','add','popup_failed','addEventListener','Copied!','copy-feedback','copy-username-btn','6nCjTcj','7246584XBFPSE'];_0x13e6=function(){return _0x32525a;};return _0x13e6();}
+/**
+ * ====================================
+ * home.js - 反混淆与注释版
+ * ====================================
+ * 功能: 点击复制文本到剪贴板
+ */
+
+// 等待整个 HTML 文档加载并解析完成后，再执行代码
+document.addEventListener('DOMContentLoaded', () => {
+
+    // 1. 获取页面中的三个关键元素
+    const copyUsernameBtn = document.getElementById('copy-username-btn'); // “复制”按钮
+    const copyFeedback = document.getElementById('copy-feedback');       // 用于显示“已复制！”等反馈信息的元素
+    const usernameText = document.getElementById('username-text');       // 包含要被复制文本的元素
+
+    // 2. 确保这三个元素都存在于页面上，以避免后续操作出错
+    if (copyUsernameBtn && usernameText && copyFeedback) {
+        
+        // 3. 为“复制”按钮添加一个点击事件的监听器
+        copyUsernameBtn.addEventListener('click', () => {
+            
+            // 获取 'username-text' 元素中的文本内容
+            const textToCopy = usernameText.textContent;
+
+            // 4. 使用现代浏览器的 Clipboard (剪贴板) API 来异步写入文本
+            navigator.clipboard.writeText(textToCopy)
+                .then(() => {
+                    // --- 5. 如果复制成功 ---
+                    
+                    // 尝试从一个全局的 translations 对象中获取多语言的成功提示，如果找不到，则使用默认值 "Copied!"
+                    const successMessage = window.translations?.popup_copied || 'Copied!';
+                    
+                    // 将反馈元素的文本设置为成功提示
+                    copyFeedback.textContent = successMessage;
+                    
+                    // 给反馈元素添加 'visible' CSS 类，使其显示出来
+                    copyFeedback.classList.add('visible');
+                    copyFeedback.classList.remove('failed'); // 确保移除失败样式
+
+                    // 设置一个 2000 毫秒 (2秒) 的延时
+                    setTimeout(() => {
+                        // 2秒后，移除 'visible' CSS 类，让反馈信息消失
+                        copyFeedback.classList.remove('visible');
+                    }, 2000); // 原始代码中的 0x7d0 等于 2000
+                })
+                .catch(err => {
+                    // --- 6. 如果复制失败 ---
+                    
+                    // 在浏览器的开发者控制台中打印错误信息
+                    console.error('Gagal menyalin username: ', err); // "Gagal menyalin username" 意为 "复制用户名失败"
+
+                    // 尝试获取多语言的失败提示，如果找不到，则使用默认值 "Failed!"
+                    const errorMessage = window.translations?.popup_failed || 'Failed!';
+
+                    // 将反馈元素的文本设置为失败提示
+                    copyFeedback.textContent = errorMessage;
+                    
+                    // 添加 'visible' 和 'failed' CSS 类，使其以失败的样式显示 2 秒
+                    copyFeedback.classList.add('visible', 'failed');
+                    setTimeout(() => {
+                        copyFeedback.classList.remove('visible');
+                    }, 2000);
+                });
+        });
+    }
+});
