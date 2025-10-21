@@ -773,3 +773,364 @@ body.modal-open {
         gap: 0.8rem;
     }
 }
+
+/* ===================================================================
+   8. 方案管理样式
+   =================================================================== */
+
+.scheme-management {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--background-feature);
+  border-radius: 12px;
+  border: 1px solid var(--background-card);
+  gap: 1rem;
+}
+
+.scheme-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.scheme-tab {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--background-dark);
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 80px;
+  justify-content: center;
+}
+
+.scheme-tab:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.scheme-tab.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 2px 8px var(--glow-color);
+}
+
+.scheme-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.scheme-badge {
+  font-size: 0.8rem;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.scheme-tab.has-snapshot .scheme-badge {
+  opacity: 1;
+  color: #FFD700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+.scheme-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* 操作指南样式 */
+.guide-content {
+  text-align: left;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 1rem 0;
+}
+
+.guide-content h4 {
+  color: var(--accent-primary);
+  margin: 1.5rem 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.guide-content h4:first-child {
+  margin-top: 0;
+}
+
+.guide-content ul {
+  margin: 0 0 1rem 1rem;
+  padding: 0;
+}
+
+.guide-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* 确认对话框样式 */
+#confirmModal .modal-content {
+  max-width: 400px;
+}
+
+#confirm-title {
+  color: var(--accent-primary);
+  margin-bottom: 1rem;
+}
+
+#confirm-message {
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* 重命名模态框样式 */
+#schemeNameInput {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--background-feature);
+  background-color: var(--background-dark);
+  color: var(--text-primary);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#schemeNameInput:focus {
+  outline: 0;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--glow-color);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .scheme-management {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .scheme-tabs {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .scheme-actions {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .scheme-tab {
+    min-width: 70px;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .scheme-tabs {
+    flex-wrap: wrap;
+  }
+  
+  .scheme-tab {
+    flex: 1;
+    min-width: 60px;
+  }
+  
+  .scheme-actions {
+    gap: 0.3rem;
+  }
+  
+  .btn-sm {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* 方案选择样式 */
+.scheme-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.scheme-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--background-feature);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--background-dark);
+}
+
+.scheme-option:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+}
+
+.scheme-option.selected {
+    border-color: var(--accent-primary);
+    background: rgba(138, 92, 254, 0.1);
+}
+
+.scheme-option.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.scheme-option.disabled:hover {
+    transform: none;
+    border-color: var(--background-feature);
+}
+
+.scheme-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.scheme-option.has-snapshot .scheme-status::before {
+    content: "📸 ";
+    color: #FFD700;
+}
+
+/* 导入模态框样式 */
+#import-data {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--background-feature);
+    border-radius: 6px;
+    background: var(--background-dark);
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    resize: vertical;
+    margin-bottom: 1rem;
+}
+
+#import-data:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px var(--glow-color);
+}
+
+.import-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.import-status {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.import-status.valid {
+    color: #55E2B4;
+}
+
+.import-status.invalid {
+    color: #F76262;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .scheme-actions {
+        gap: 0.3rem;
+    }
+    
+    .btn-sm {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+    
+    .import-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+}
+
+
+/* 导出导入样式 */
+.export-actions, .import-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+#import-data, #export-data {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--background-feature);
+    border-radius: 6px;
+    background: var(--background-dark);
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    resize: vertical;
+    margin-bottom: 1rem;
+}
+
+#import-data:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+#export-data {
+    background: var(--background-card);
+}
+
+.import-preview {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--background-feature);
+    border-radius: 6px;
+}
+
+.import-preview h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--accent-primary);
+}
+
+.preview-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.preview-item {
+    display: flex;
+    justify-content: space-between;
+}
+
+.preview-label {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.preview-value {
+    color: var(--text-primary);
+}
+
+#import-preview-content.valid .preview-value {
+    color: #55E2B4;
+}
+
+#import-preview-content.invalid .preview-value {
+    color: #F76262;
+}

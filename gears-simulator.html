@@ -14,11 +14,11 @@
 </head>
 
 <body>
-    <header>
-        <div class="logo">
-            <img src="assets/images/Logo.png" alt="Logo" />
-        </div>
-    </header>
+    <!-- <header> -->
+    <!-- <div class="logo"> -->
+    <!-- <img src="assets/images/Logo.png" alt="Logo" /> -->
+    <!-- </div> -->
+    <!-- </header> -->
     <div class="container">
         <div class="card card-wide">
             <div class="language-switcher">
@@ -35,6 +35,34 @@
                 <span data-i18n="back_to_home">Back to Home</span>
             </a>
             <h2 data-i18n="gear_simulator_title">Gear Simulator</h2>
+
+            <!-- 新增：方案管理区域 -->
+            <div class="scheme-management">
+                <div class="scheme-tabs">
+                    <div class="scheme-tab active" data-scheme="scheme1">
+                        <span class="scheme-name">方案1</span>
+                        <span class="scheme-badge" data-i18n="scheme_snapshot_indicator">📸</span>
+                    </div>
+                    <div class="scheme-tab" data-scheme="scheme2">
+                        <span class="scheme-name">方案2</span>
+                        <span class="scheme-badge">📸</span>
+                    </div>
+                    <div class="scheme-tab" data-scheme="scheme3">
+                        <span class="scheme-name">方案3</span>
+                        <span class="scheme-badge">📸</span>
+                    </div>
+                </div>
+                <!-- 在 scheme-actions 部分添加新按钮 -->
+                <div class="scheme-actions">
+                    <button class="btn btn-sm" id="save-snapshot" data-i18n-title="scheme_save_snapshot_title">💾 <span data-i18n="scheme_save_snapshot">快照</span></button>
+                    <button class="btn btn-sm" id="load-snapshot" data-i18n-title="scheme_load_snapshot_title" disabled>📷 <span data-i18n="scheme_load_snapshot">恢复</span></button>
+                    <button class="btn btn-sm" id="copy-scheme" data-i18n-title="scheme_copy_title">📋 <span data-i18n="scheme_copy">复制</span></button>
+                    <button class="btn btn-sm" id="export-scheme" data-i18n-title="scheme_export_title">📤 <span data-i18n="scheme_export">导出</span></button>
+                    <button class="btn btn-sm" id="import-scheme" data-i18n-title="scheme_import_title">📥 <span data-i18n="scheme_import">导入</span></button>
+                    <button class="btn btn-sm" id="rename-scheme" data-i18n-title="scheme_rename_title">📝 <span data-i18n="scheme_rename">重命名</span></button>
+                </div>
+            </div>
+
             <div class="top-actions">
                 <button class="btn" id="open-level-modal" data-i18n-title="gears_set_start_levels">⚙️</button>
                 <button class="btn" id="reset-levels" data-i18n-title="gears_reset_levels">🔄</button>
@@ -98,13 +126,139 @@
             <div id="used-material-summary"></div>
         </div>
     </div>
+
+    <!-- 材料编辑模态框 -->
     <div id="materialModal" class="modal-overlay hidden">
         <div class="modal-content">
-            <h3 id="modal-title">Add Material</h3>
-            <input type="number" id="materialInput" placeholder="0" min="0" />
+            <h3 id="modal-title">Edit Material</h3>
+            <input type="number" id="materialInput" placeholder="0" min="0" max="9999999" />
             <div class="modal-buttons">
-                <button id="confirmAdd" class="btn" data-i18n="gears_add_material_button">Add</button>
-                <button id="cancelAdd" class="btn btn-secondary" data-i18n="gears_cancel_button">Cancel</button>
+                <button id="confirmEdit" class="btn" data-i18n="gears_save_button">Save</button>
+                <button id="cancelEdit" class="btn btn-secondary" data-i18n="gears_cancel_button">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 方案重命名模态框 -->
+    <div id="renameModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 data-i18n="scheme_rename">重命名方案</h3>
+            <input type="text" id="schemeNameInput" placeholder="输入方案名称" maxlength="20" />
+            <div class="modal-buttons">
+                <button id="confirmRename" class="btn" data-i18n="gears_save_button">Save</button>
+                <button id="cancelRename" class="btn btn-secondary" data-i18n="gears_cancel_button">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认对话框 -->
+    <div id="confirmModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 id="confirm-title">确认操作</h3>
+            <p id="confirm-message">您确定要执行此操作吗？</p>
+            <div class="modal-buttons">
+                <button id="confirm-ok" class="btn">确定</button>
+                <button id="confirm-cancel" class="btn btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 操作指南模态框 -->
+    <div id="guideModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 data-i18n="scheme_guide">操作指南</h3>
+            <div class="guide-content">
+                <h4>方案管理</h4>
+                <ul>
+                    <li>最多可以创建3个独立的升级方案</li>
+                    <li>每个方案的材料和装备等级互相独立</li>
+                    <li>点击方案选项卡可以切换不同方案</li>
+                </ul>
+
+                <h4>快照功能</h4>
+                <ul>
+                    <li>每个方案可以保存1个快照</li>
+                    <li>保存快照会记录当前的装备状态和材料</li>
+                    <li>恢复快照可以回到保存时的状态</li>
+                    <li>新的快照会覆盖旧的快照</li>
+                </ul>
+
+                <h4>材料编辑</h4>
+                <ul>
+                    <li>点击材料图标可以直接编辑数量</li>
+                    <li>支持输入任意有效数量（0-9,999,999）</li>
+                    <li>材料数量会实时影响升级计算</li>
+                </ul>
+            </div>
+            <div class="modal-buttons">
+                <button id="close-guide" class="btn" data-i18n="gears_cancel_button">关闭</button>
+            </div>
+        </div>
+    </div>
+    <!-- 复制方案模态框 -->
+    <div id="copyModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 data-i18n="scheme_copy">复制方案</h3>
+            <p data-i18n="scheme_copy_description">选择要复制到的目标方案：</p>
+            <div class="scheme-selection">
+                <div class="scheme-option" data-target="scheme1">
+                    <span class="scheme-name">方案1</span>
+                    <span class="scheme-status"></span>
+                </div>
+                <div class="scheme-option" data-target="scheme2">
+                    <span class="scheme-name">方案2</span>
+                    <span class="scheme-status"></span>
+                </div>
+                <div class="scheme-option" data-target="scheme3">
+                    <span class="scheme-name">方案3</span>
+                    <span class="scheme-status"></span>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="confirm-copy" class="btn" data-i18n="gears_save_button">复制</button>
+                <button id="cancel-copy" class="btn btn-secondary" data-i18n="gears_cancel_button">取消</button>
+            </div>
+        </div>
+    </div>
+    <!-- 导出方案模态框 -->
+    <div id="exportModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 data-i18n="scheme_export">导出方案</h3>
+            <p data-i18n="scheme_export_instructions">复制以下JSON数据来分享您的方案：</p>
+            <textarea id="export-data" readonly rows="12"></textarea>
+            <div class="export-actions">
+                <button id="copy-json" class="btn" data-i18n="scheme_copy_json">复制JSON</button>
+                <button id="close-export" class="btn btn-secondary" data-i18n="scheme_close_export">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导入方案模态框 -->
+    <div id="importModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 data-i18n="scheme_import">导入方案</h3>
+            <p data-i18n="scheme_import_instructions">粘贴方案JSON数据：</p>
+            <textarea id="import-data" placeholder="请粘贴方案JSON数据..." rows="12"></textarea>
+            <div class="import-preview">
+                <h4 data-i18n="scheme_preview_title">方案预览：</h4>
+                <div id="import-preview-content" class="preview-content">
+                    <div class="preview-item">
+                        <span class="preview-label" data-i18n="scheme_preview_name">方案名称：</span>
+                        <span id="preview-name" class="preview-value">-</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label" data-i18n="scheme_preview_materials">材料数量：</span>
+                        <span id="preview-materials" class="preview-value">-</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label" data-i18n="scheme_preview_levels">装备等级：</span>
+                        <span id="preview-levels" class="preview-value">-</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="confirm-import" class="btn" disabled data-i18n="scheme_import_confirm">导入到当前方案</button>
+                <button id="cancel-import" class="btn btn-secondary" data-i18n="gears_cancel_button">取消</button>
             </div>
         </div>
     </div>
@@ -155,8 +309,8 @@
     <audio id="upgrade-sound" src="assets/sounds/upgrade_gear.mp3" preload="auto"></audio>
     <audio id="click-sound" src="assets/sounds/click.mp3" preload="auto"></audio>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="assets/js/i18n.js?1"></script>
-    <script src="assets/js/gears.js?3"></script>
+    <script src="assets/js/i18n.js?2"></script>
+    <script src="assets/js/gears.js?6"></script>
 </body>
 
 </html>

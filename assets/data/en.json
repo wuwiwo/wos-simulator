@@ -144,5 +144,18 @@
   "ring_level": "Ring",
   "watch_level": "Watch",
   "pants_level": "Pants",
-  "weapon_level": "Weapon"
+  "weapon_level": "Weapon",
+  "scheme_snapshot_indicator": "📸",
+  "scheme_save_snapshot": "Save Snapshot",
+  "scheme_save_snapshot_title": "Save current gear state to snapshot",
+  "scheme_load_snapshot": "Load Snapshot",
+  "scheme_load_snapshot_title": "Restore gear state from snapshot", 
+  "scheme_rename": "Rename",
+  "scheme_rename_title": "Rename current scheme",
+  "scheme_guide": "User Guide",
+  "scheme_snapshot_overwrite_confirm": "This will overwrite the existing snapshot. Continue?",
+  "scheme_snapshot_load_confirm": "This will overwrite all current progress. Restore snapshot?",
+  "scheme_snapshot_saved": "Snapshot saved!",
+  "scheme_snapshot_loaded": "Snapshot restored!",
+  "alert_invalid_amount": "Please enter a valid amount!"
 }
